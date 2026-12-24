@@ -12,7 +12,7 @@ I built [inquiry-to-drawing](https://github.com/JUNMYUNGHO/inquiry-to-drawing) w
 
 [Try the demo](https://junmyungho.github.io/inquiry-to-drawing/) · [Explore the hinge question](https://junmyungho.github.io/inquiry-to-drawing/hinge-review/) · [Inspect the results](https://github.com/JUNMYUNGHO/inquiry-to-drawing/blob/main/evals/results/compare.md)
 
-The offline rules passed 23 of 30 held-out cases. In one failure, the customer explicitly said the hinge was on the left when viewed from the front. The reader recorded the right side. I want to see whether a model can reduce these errors without turning tentative requests into firm decisions.
+[Grok 4.7 API evaluation](https://github.com/JUNMYUNGHO/inquiry-to-drawing/blob/main/grok-evaluation.md) · I ran both readers on the same 94 synthetic inquiries. On 30 held-out cases, the offline rules matched 23 and the Grok workflow matched 30. Both matched the 64 development cases. In one case the customer corrected the width and depth. The rules kept the original numbers. Grok swapped them and preserved the height. I wrote the examples with AI assistance, so I'd like to repeat this with independently written cases.
 
 ## What time, and which room?
 
@@ -20,8 +20,10 @@ I built [OmniSight](https://github.com/JUNMYUNGHO/omnisight) to help people read
 
 [한국어 데모](https://www.miracleaivision.com/#demo) · [English demo](https://www.miracleaivision.com/?lang=en#demo) · [Reader tests](https://github.com/JUNMYUNGHO/omnisight/blob/main/reader.test.mjs)
 
-## What I want to test with Grok
+[Six-image Grok 4.7 experiment](https://github.com/JUNMYUNGHO/omnisight/blob/main/vision-experiment.md) · In a separate API test, five of six synthetic signs matched in full. The English menu had a transcription mismatch. All ten absent date, time and room fields stayed blank. I still need to test everyday photos with blur and glare.
 
-I plan to compare the Grok API with the offline rules on 64 development and 30 held-out synthetic inquiries. I haven't run a live Grok evaluation yet. I'd use Grok Build to turn new failures into regression tests, Grok Bot to draft follow-up questions for my review, and Grok through Ultra to write Korean and English FAQs from approved specifications. I'll share reproducible failures with the input, expected result, actual result and model version.
+## What I want to build next with Grok
+
+I'd use Grok Build to turn failures into regression tests and Grok Bot to draft questions for my review when an order is ambiguous. With Ultra, I'd use Grok to write Korean and English FAQs from approved specifications. I'll share failures with the input, expected result, observed result and model version.
 
 [X · @johnccamino](https://x.com/johnccamino)
